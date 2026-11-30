@@ -2,6 +2,8 @@
 
 set -e
 
+sleep 20 # 起動するまでスリープ(ネットワーク接続・時刻同期待ち)
+
 # 手動でブロックしたいドメインを記載(スペース区切り)
 MANUAL_DOMAIN_LIST="temu.com apm.yahoo.co.jp my-best.com"
 
@@ -14,8 +16,6 @@ CONFIG_FILE="${CONFIG_DIR}/adnamed.conf.local"
 ZONE_FILE="/etc/bind/adnamed.conf.local"
 
 mkdir -p "${CONFIG_DIR}"
-
-sleep 20 # 起動するまでスリープ
 
 curl -o "${DOMAIN_LIST}" -L https://280blocker.net/files/280blocker_domain_${d}.txt
 sed -i '1s/^\xEF\xBB\xBF//' "${DOMAIN_LIST}"
