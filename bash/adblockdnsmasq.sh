@@ -6,8 +6,10 @@
 
 set -e
 
-d=$(date '+%Y%m')
-now=$(date)
+sleep 20 # 起動するまでスリープ
+
+# 手動でブロックしたいドメインを記載(スペース区切り)
+MANUAL_DOMAIN_LIST="temu.com apm.yahoo.co.jp my-best.com doubleclick.net googleadservices.com"
 
 CONFIG_DIR="/home/pen/Documents/config"
 DOMAIN_LIST="${CONFIG_DIR}/adblocklist.txt"
@@ -16,7 +18,8 @@ TARGET_CONF="/etc/dnsmasq.d/adblock.conf"
 
 mkdir -p "${CONFIG_DIR}"
 
-sleep 20 # 起動するまでスリープ
+d=$(date '+%Y%m')
+now=$(date)
 
 # ドメインリスト取得と整形
 curl -o "${DOMAIN_LIST}" -L "https://280blocker.net/files/280blocker_domain_${d}.txt"
@@ -39,6 +42,14 @@ while IFS= read -r domain; do
         echo "address=/${domain}/::" >> "${DNSMASQ_CONF}"
     fi
 done < "${DOMAIN_LIST}"
+
+for m_domain in ${MANUAL_DOMAIN_LIST}; do
+    if ! grep -qx "${m_domain}" "${DOMAIN_LIST}" 2>/dev/null; then
+        # 既存にないものだけ追加
+        echo "address=/${m_domain}/0.0.0.0" >> "${DNSMASQ_CONF}"
+        echo "address=/${m_domain}/::" >> "${DNSMASQ_CONF}"
+    fi
+done
 
 echo "# Updated: ${now}" >> "${DNSMASQ_CONF}"
 
