@@ -42,6 +42,20 @@ window.MathJax = { tex: { inlineMath: [], displayMath: [['\\\\[', '\\\\]']] } };
                 </div>
             </div>
         </div>
+        <div class="pt-3 d-flex flex-wrap gap-1 align-items-center mb-1">
+            <div class="me-1">特徴</div>
+            <div>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="TCP">
+                    TCP 
+                    <span class="badge text-bg-light">6</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="UDP">
+                    UDP 
+                    <span class="badge text-bg-light">5</span>
+                </button>
+                
+            </div>
+        </div>
         
     </div>
 
@@ -49,13 +63,13 @@ window.MathJax = { tex: { inlineMath: [], displayMath: [['\\\\[', '\\\\]']] } };
         <table class="table-nostriped">
             <thead>
                 <tr class="r1">
-                    <th class="name">関数名/構造体名</th>
+                    <th class="name">関数名/構造体名等</th>
                     <th>公開範囲</th><th>戻り値</th><th>引数/メンバ</th><th>コメント</th>
                 </tr>
             </thead>
             <tbody>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">sock_create<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|TCP|UDP">
+                    <th scope="row" class="name">sock_create<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="TCP">TCP</button><button type="button" class="tag badge text-bg-secondary" data-tag="UDP">UDP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>mode</td><td>char &#42;</td><td></td></tr></table></td>
@@ -68,50 +82,50 @@ window.MathJax = { tex: { inlineMath: [], displayMath: [['\\\\[', '\\\\]']] } };
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>addr</td><td>struct sockaddr_in &#42;</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">tcpconn<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|TCP">
+                    <th scope="row" class="name">tcpconn<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="TCP">TCP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>addr</td><td>struct sockaddr_in &#42;</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">tcpsend<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|TCP">
+                    <th scope="row" class="name">tcpsend<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="TCP">TCP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">port_listen<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|TCP">
+                    <th scope="row" class="name">port_listen<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="TCP">TCP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>maxpending</td><td>int</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">port_accept<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|TCP">
+                    <th scope="row" class="name">port_accept<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="TCP">TCP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>caddr</td><td>struct sockaddr_in &#42;</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">tcprecv<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|TCP">
+                    <th scope="row" class="name">tcprecv<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="TCP">TCP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>csock</td><td>int</td><td></td></tr><tr><td>buff</td><td>char &#42;</td><td></td></tr><tr><td>size</td><td>int</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">udpsend<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|UDP">
+                    <th scope="row" class="name">udpsend<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="UDP">UDP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>addr</td><td>struct sockaddr_in &#42;</td><td></td></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">udprecv<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|UDP">
+                    <th scope="row" class="name">udprecv<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="UDP">UDP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>caddr</td><td>struct sockaddr_in &#42;</td><td></td></tr><tr><td>buff</td><td>char &#42;</td><td></td></tr></table></td>
@@ -152,15 +166,15 @@ window.MathJax = { tex: { inlineMath: [], displayMath: [['\\\\[', '\\\\]']] } };
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="関数">
-                    <th scope="row" class="name">main<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                <tr data-tags="関数|UDP">
+                    <th scope="row" class="name">main<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button><button type="button" class="tag badge text-bg-secondary" data-tag="UDP">UDP</button></div></th>
                     <td>public</td>
                     <td>int</td>
                     <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>argc</td><td>int</td><td></td></tr><tr><td>argv</td><td>char &#42;[]</td><td></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="構造体">
-                    <th scope="row" class="name">Player<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="構造体">構造体</button></div></th>
+                <tr data-tags="構造体|UDP">
+                    <th scope="row" class="name">Player<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="構造体">構造体</button><button type="button" class="tag badge text-bg-secondary" data-tag="UDP">UDP</button></div></th>
                     <td>private</td>
                     <td>struct</td>
                     <td><table><tr><th>メンバ名</th><th>型</th><th>コメント</th></tr><tr><td>playerInfo</td><td>struct sockaddr_in</td><td></td></tr><tr><td>x</td><td>int</td><td></td></tr><tr><td>y</td><td>int</td><td></td></tr><tr><td>job</td><td>int</td><td></td></tr><tr><td>jobNum</td><td>int</td><td></td></tr></table></td>

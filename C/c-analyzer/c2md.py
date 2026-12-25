@@ -2,7 +2,7 @@
 """
 # c2md
 
-C言語のソースコードを解析し、関数と構造体の一覧をマークダウン表にする。
+C言語のソースコードを解析し、関数・構造体・列挙型・共用体の一覧をマークダウン表にする。
 
 ## 準備
 
@@ -18,14 +18,27 @@ pip install tree-sitter tree-sitter-c
 python c2md.py
 ```
 
+## タグ列
+
+`タグ` 列は空で出力する。`tagadd_sample.py` で追加するか、コンマ区切りで手で書く。
+
 ## 公開範囲の判定
 
 | 対象 | 条件 | 表示 |
 |---|---|---|
 | 関数 | `static` なし | public |
 | 関数 | `static` あり | private |
-| 構造体など | `.h` で定義 | public |
-| 構造体など | `.h` 以外で定義 | private |
+| 構造体・列挙型・共用体 | `.h` で定義 | public |
+| 構造体・列挙型・共用体 | `.h` 以外で定義 | private |
+
+## 出力する章
+
+| 章 | 対象 | 「戻り値」列の表示 | 該当がないとき |
+|---|---|---|---|
+| `## 関数` | 関数 | 戻り値の型 | 見出し行だけ出力する |
+| `## 構造体` | `struct` | `struct` | 章を出力しない |
+| `## 列挙型` | `enum` | `enum` | 章を出力しない |
+| `## 共用体` | `union` | `union` | 章を出力しない |
 """
 import sys
 from pathlib import Path
@@ -336,8 +349,9 @@ class C2MD:
         if node.type in self.KINDS:
             body = node.child_by_field_name("body")
             parent = node.parent
-            # 親の構造体に展開済みの無名型は、単独では出力しない
-            embedded = (parent and parent.type == "field_declaration"
+            # 親に展開済みの無名 struct / union は、単独では出力しない(enum は展開されないので出力する)
+            embedded = (node.type != "enum_specifier"
+                        and parent and parent.type == "field_declaration"
                         and not node.child_by_field_name("name"))
             if body and not embedded:
                 scope = "public" if self.path.suffix.lower() == ".h" else "private"
@@ -394,22 +408,24 @@ class C2MD:
 
         | 戻り値の型 | 内容 |
         |---|---|
-        | `str` | 関数と構造体の表 |
+        | `str` | 関数・構造体・列挙型・共用体の表 |
         """
-        out = [f"# {self.path.name}", "", "## 関数", "",
-               "| 関数名/構造体名 | 公開範囲 | 戻り値 | 引数/メンバ | コメント |",
-               "|---|---|---|---|---|"]
+        header = ["| 関数名/構造体名等 | 公開範囲 | 戻り値 | 引数/メンバ | コメント | タグ |",
+                  "|---|---|---|---|---|---|"]
+        out = [f"# {self.path.name}", "", "## 関数", "", *header]
         for name, f in self.functions.items():
             scope = "private" if f["static"] else "public"
             out.append(f"| {self.esc(name)} | {scope} | {self.esc(f['return'])} "
-                       f"| {self.nested_table('引数名', f['params'])} | |")
+                       f"| {self.nested_table('引数名', f['params'])} | | |")
 
-        out += ["", "## 構造体", "",
-                "| 関数名/構造体名 | 公開範囲 | 戻り値 | 引数/メンバ | コメント |",
-                "|---|---|---|---|---|"]
-        for name, scope, kind, members in self.types:
-            out.append(f"| {self.esc(name)} | {scope} | {kind} "
-                       f"| {self.nested_table('メンバ名', members)} | |")
+        for title, target in (("構造体", "struct"), ("列挙型", "enum"), ("共用体", "union")):
+            rows = [t for t in self.types if t[2] == target]
+            if not rows:
+                continue
+            out += ["", f"## {title}", "", *header]
+            for name, scope, kind, members in rows:
+                out.append(f"| {self.esc(name)} | {scope} | {kind} "
+                           f"| {self.nested_table('メンバ名', members)} | | |")
         return "\n".join(out) + "\n"
 
     def save(self, outMD):

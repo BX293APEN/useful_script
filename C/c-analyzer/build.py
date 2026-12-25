@@ -1395,8 +1395,8 @@ if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     mdFiles = sorted(p for p in here.iterdir() if p.is_file() and p.suffix.lower() in (".md"))
     for src in sys.argv[1:] or mdFiles:
-        conv = TableMD2HTML(src)
-        conv.get_column(["関数名/構造体名", "公開範囲", "戻り値", "引数/メンバ", "コメント"])
+        conv = TableMD2HTML(src, features=("TCP", "UDP"))
+        conv.get_column(["関数名/構造体名等", "公開範囲", "戻り値", "引数/メンバ", "コメント", "タグ"])
         # conv.add_element("FS.html")                               # 断片ファイルの後付け(指示コメント付き)
         conv.save()
         convs.append(conv)
