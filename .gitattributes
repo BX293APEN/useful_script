@@ -1,3 +1,4 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.bat text eol=crlf
+*.c text eol=lf
