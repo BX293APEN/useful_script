@@ -1,0 +1,164 @@
+<h2 class="pt-4 mt-4 border-bottom fw-bold">
+    sample.c
+</h2>
+<div id="sample-c-app" class="py-3">
+    <div class="row g-2 mb-2">
+        <div class="col-md-6">
+            <input id="sample-c-q" type="search" class="form-control" placeholder="キーワード検索(大文字・小文字・全角半角を区別しません / 空白区切りでAND)">
+        </div>
+        <div class="col-md-6 d-flex align-items-center gap-2">
+            <span id="sample-c-count" class="small text-body-secondary"></span>
+            <button id="sample-c-clear" type="button" class="btn btn-sm btn-outline-secondary">絞り込みを解除</button>
+        </div>
+    </div>
+
+    <div class="mb-2 pb-4">
+        
+        <div class="pt-3">
+            <div class="me-1">分類</div>
+            <div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="関数">関数 <span class="badge text-bg-light">15</span></button>
+                    
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="構造体">構造体 <span class="badge text-bg-light">2</span></button>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="scroller">
+        <table class="table-nostriped">
+            <thead>
+                <tr class="r1">
+                    <th class="name">関数名/構造体名</th>
+                    <th>公開範囲</th><th>戻り値</th><th>引数/メンバ</th><th>コメント</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">sock_create<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>mode</td><td>char &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">socket_bind<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>addr</td><td>struct sockaddr_in &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">tcpconn<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>addr</td><td>struct sockaddr_in &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">tcpsend<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">port_listen<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>maxpending</td><td>int</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">port_accept<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>caddr</td><td>struct sockaddr_in &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">tcprecv<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>csock</td><td>int</td><td></td></tr><tr><td>buff</td><td>char &#42;</td><td></td></tr><tr><td>size</td><td>int</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">udpsend<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>addr</td><td>struct sockaddr_in &#42;</td><td></td></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">udprecv<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>sock</td><td>int</td><td></td></tr><tr><td>caddr</td><td>struct sockaddr_in &#42;</td><td></td></tr><tr><td>buff</td><td>char &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">xy_set<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>void</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>x</td><td>int</td><td></td></tr><tr><td>y</td><td>int</td><td></td></tr><tr><td>player</td><td>struct Player &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">recv_data<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>void</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>buff</td><td>char &#42;</td><td></td></tr><tr><td>player</td><td>struct Player &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">input<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>void</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>cmd</td><td>char &#42;</td><td></td></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">dec_job<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>num</td><td>int</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">dec_num<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>msg</td><td>char &#42;</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="関数">
+                    <th scope="row" class="name">main<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="関数">関数</button></div></th>
+                    <td>public</td>
+                    <td>int</td>
+                    <td><table><tr><th>引数名</th><th>型</th><th>コメント</th></tr><tr><td>argc</td><td>int</td><td></td></tr><tr><td>argv</td><td>char &#42;[]</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="構造体">
+                    <th scope="row" class="name">Player<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="構造体">構造体</button></div></th>
+                    <td>private</td>
+                    <td>struct</td>
+                    <td><table><tr><th>メンバ名</th><th>型</th><th>コメント</th></tr><tr><td>playerInfo</td><td>struct sockaddr_in</td><td></td></tr><tr><td>x</td><td>int</td><td></td></tr><tr><td>y</td><td>int</td><td></td></tr><tr><td>job</td><td>int</td><td></td></tr><tr><td>jobNum</td><td>int</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="構造体">
+                    <th scope="row" class="name">Job<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="構造体">構造体</button></div></th>
+                    <td>private</td>
+                    <td>struct</td>
+                    <td><table><tr><th>メンバ名</th><th>型</th><th>コメント</th></tr><tr><td>job</td><td>int</td><td></td></tr><tr><td>place</td><td>char [MAXPENDING][BUFSIZE]</td><td></td></tr><tr><td>num</td><td>int</td><td></td></tr></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
